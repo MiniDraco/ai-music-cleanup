@@ -1,0 +1,26 @@
+# Install PyTorch separately first (CUDA 12.1 on RTX 3060):
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# --- core (always needed) ---
+gradio
+soundfile
+scipy
+numpy
+pedalboard
+pyloudnorm
+matchering
+
+# --- neural restoration stages ---
+audiosr          # bandwidth extension
+demucs           # stem separation (Week 2)
+deepfilternet    # vocal denoise (Week 2)
+
+# --- Apollo (MP3 restoration) ---
+# Apollo is not on PyPI under its own name. Install one of:
+#   pip install look2hear
+#   pip install git+https://github.com/JusperLee/Apollo.git
+# If neither is available, the Apollo stage will be skipped (pass-through).
+
+# --- optional ---
+# voicefixer     # alternative vocal restoration; speech-tuned
+# noisereduce    # spectral-gating denoise for residual hiss
